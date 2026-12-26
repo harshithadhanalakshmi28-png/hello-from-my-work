@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "Income & Expense Tracker",
     description: "A web app for recording income and expenses and keeping track of spending.",
     tags: ["HTML", "CSS", "JavaScript", "LocalStorage"],
-    githubUrl: null,
+    githubUrl: "https://github.com/harshithadhanalakshmi28-png/Milestone-Projects/tree/main/Milestone-Project-1",
     liveUrl: null,
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: "ShopEase E-commerce Store",
     description: "An online store for browsing products and shopping on the web.",
     tags: ["React.js", "JavaScript", "CSS", "Fake Store API"],
-    githubUrl: null,
+    githubUrl: "https://github.com/harshithadhanalakshmi28-png/Milestone-Projects/tree/main/Milestone-Project-2",
     liveUrl: null,
   },
   {
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     title: "Task Management System",
     description: "A task management app for organising tasks and keeping track of them.",
     tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    githubUrl: null,
+    githubUrl: "https://github.com/harshithadhanalakshmi28-png/Milestone-Projects/tree/main/Milestone-Project-3",
     liveUrl: null,
   },
   {
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "Smart Study Planner",
     description: "A study planner for organising study time, built as my capstone project.",
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Authentication"],
-    githubUrl: null,
+    githubUrl: "https://github.com/harshithadhanalakshmi28-png/Capstone-Project-Part-1",
     liveUrl: null,
   },
 ];

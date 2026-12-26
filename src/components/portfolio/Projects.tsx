@@ -54,7 +54,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="mt-auto pt-8">
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
             {project.githubUrl ? (
-              <ProjectLink href={project.githubUrl} label="GitHub" />
+              <ProjectLink href={project.githubUrl} label="View on GitHub" />
             ) : null}
             {project.liveUrl ? <ProjectLink href={project.liveUrl} label="Live demo" primary /> : null}
           </div>
