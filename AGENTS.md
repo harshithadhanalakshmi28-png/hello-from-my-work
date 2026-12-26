@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio wording and links live in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it. Why: the owner fills in placeholders in one place.
+- The contact form stores each message in `contact_submissions` from a server function (`src/lib/contact.functions.ts`) using the admin client; the table has no browser access. Why: visitors must never read submissions.
