@@ -19,7 +19,7 @@ export function Hero() {
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 font-display text-6xl leading-[0.95] tracking-tight sm:text-7xl lg:text-[6.5rem]">
-              {profile.name}
+              {profile.nameStem}
               <span className="text-primary">.</span>
             </h1>
           </Reveal>

@@ -3,5 +3,3 @@ const base =
 
 export const buttonPrimary = `${base} bg-primary text-primary-foreground hover:shadow-soft`;
 export const buttonOutline = `${base} border border-foreground/25 text-foreground hover:border-primary hover:text-primary`;
-export const placeholderChip =
-  "inline-flex items-center rounded-full border border-dashed border-foreground/25 px-3 py-1 text-xs text-muted-foreground";

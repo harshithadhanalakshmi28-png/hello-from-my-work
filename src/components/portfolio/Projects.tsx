@@ -1,22 +1,24 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { profile, projects, type Project } from "@/content/portfolio";
+import { cn } from "@/lib/utils";
 
 import { GithubIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
-import { placeholderChip } from "./styles";
 
-function ProjectLink({ href, label, pending }: { href: string | null; label: string; pending: string }) {
-  if (!href) {
-    return <span className="text-sm text-muted-foreground/80">{pending}</span>;
-  }
+function ProjectLink({ href, label, primary }: { href: string; label: string; primary?: boolean }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5",
+        primary
+          ? "bg-primary text-primary-foreground hover:shadow-soft"
+          : "border border-foreground/25 text-foreground hover:border-primary hover:text-primary",
+      )}
     >
       {label}
       <ArrowUpRight className="size-4" />
@@ -24,47 +26,40 @@ function ProjectLink({ href, label, pending }: { href: string | null; label: str
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
+  const hasLinks = Boolean(project.githubUrl ?? project.liveUrl);
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-soft">
-      <div className="flex items-center justify-between">
-        <span className="font-display text-sm text-primary italic">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span
-          aria-hidden="true"
-          className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-500 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
-        >
-          <ArrowUpRight className="size-4" />
-        </span>
-      </div>
-
-      <h3 className="mt-8 font-display text-2xl leading-tight text-balance">{project.title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        {project.description ?? "Project description to be added."}
+    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-soft">
+      <p className="self-start rounded-full bg-secondary px-3 py-1 text-xs font-medium tracking-[0.14em] text-secondary-foreground uppercase">
+        {project.stage}
       </p>
 
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-        {project.tags.length > 0 ? (
-          project.tags.map((tag) => (
+      <h3 className="mt-6 font-display text-2xl leading-tight text-balance">{project.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+
+      {project.tags.length > 0 ? (
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+          {project.tags.map((tag) => (
             <li
               key={tag}
               className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground"
             >
               {tag}
             </li>
-          ))
-        ) : (
-          <li className={placeholderChip}>Technologies to be added</li>
-        )}
-      </ul>
+          ))}
+        </ul>
+      ) : null}
 
-      <div className="mt-auto pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-5">
-          <ProjectLink href={project.githubUrl} label="GitHub" pending="GitHub link to be added" />
-          <ProjectLink href={project.liveUrl} label="Live demo" pending="Live demo to be added" />
+      {hasLinks ? (
+        <div className="mt-auto pt-8">
+          <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+            {project.githubUrl ? (
+              <ProjectLink href={project.githubUrl} label="GitHub" />
+            ) : null}
+            {project.liveUrl ? <ProjectLink href={project.liveUrl} label="Live demo" primary /> : null}
+          </div>
         </div>
-      </div>
+      ) : null}
     </article>
   );
 }
@@ -81,13 +76,13 @@ export function Projects() {
           Things I have <em className="text-primary">built.</em>
         </>
       }
-      intro="Projects from my full stack training. Repository links, live demos and details are being added to each one."
+      intro="Three milestone projects and a capstone from the She Builds programme."
     >
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
           <li key={project.title}>
-            <Reveal delay={(index % 3) * 90} className="h-full">
-              <ProjectCard project={project} index={index} />
+            <Reveal delay={(index % 2) * 90} className="h-full">
+              <ProjectCard project={project} />
             </Reveal>
           </li>
         ))}

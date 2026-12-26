@@ -10,9 +10,9 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 import { Skills } from "@/components/portfolio/Skills";
 
-const title = "Harshitha — Cybersecurity Student & Full Stack Developer";
+const title = "Harshitha B. — Cybersecurity Student & Full Stack Developer";
 const description =
-  "Portfolio of Harshitha, a B.E. CSE (Cyber Security) student at Prathyusha Engineering College interested in digital forensics and full stack development.";
+  "Portfolio of Harshitha B., a B.E. CSE (Cyber Security) student at Prathyusha Engineering College interested in digital forensics and full stack development.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).

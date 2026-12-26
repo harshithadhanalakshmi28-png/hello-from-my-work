@@ -1,11 +1,13 @@
 /**
  * All of the portfolio's wording lives in this file.
- * Anything set to `null` or left as an empty list shows as a clearly marked
- * "to be added" placeholder on the site, so nothing unverified is published.
+ * Anything set to `null` or left as an empty list is simply not shown on the
+ * site, so nothing unverified is published.
  */
 
 export const profile = {
-  name: "Harshitha",
+  name: "Harshitha B.",
+  /** The name without its final full stop, for places that draw the dot in colour. */
+  nameStem: "Harshitha B",
   roles: ["Cybersecurity Student", "Aspiring Digital Forensics Analyst", "Full Stack Developer"],
   intro:
     "I am a passionate Cybersecurity student interested in Digital Forensics, web development and building practical technology solutions. I enjoy learning new technologies and developing projects that solve real-world problems.",
@@ -45,85 +47,54 @@ export const skillGroups = [
 ] as const;
 
 export type Project = {
+  /** Where the project sits in the She Builds programme, e.g. "Milestone 1". */
+  stage: string;
   title: string;
-  /** One or two sentences. `null` shows a "description to be added" note. */
-  description: string | null;
-  /** Technologies used. An empty list shows a "to be added" tag. */
+  description: string;
+  /** Technologies used. An empty list shows no tags. */
   tags: string[];
+  /** Project-specific links only, never the profile links. `null` shows no button. */
   githubUrl: string | null;
   liveUrl: string | null;
 };
 
 export const projects: Project[] = [
   {
-    title: "Income and Expense Tracker",
-    description: null,
+    stage: "Milestone 1",
+    title: "Income & Expense Tracker",
+    description: "A web app for recording income and expenses and keeping track of spending.",
     tags: [],
     githubUrl: null,
     liveUrl: null,
   },
   {
-    title: "ShopEase E-commerce Website",
-    description: null,
+    stage: "Milestone 2",
+    title: "ShopEase E-commerce Store",
+    description: "An online store for browsing products and shopping on the web.",
     tags: [],
     githubUrl: null,
     liveUrl: null,
   },
   {
-    title: "Task Manager",
-    description: null,
+    stage: "Milestone 3",
+    title: "Task Management System",
+    description: "A task management app for organising tasks and keeping track of them.",
     tags: [],
     githubUrl: null,
     liveUrl: null,
   },
   {
+    stage: "Capstone",
     title: "Smart Study Planner",
-    description: null,
-    tags: [],
-    githubUrl: null,
-    liveUrl: null,
-  },
-  {
-    title: "Women Support and Awareness Portal",
-    description: null,
-    tags: [],
-    githubUrl: null,
-    liveUrl: null,
-  },
-  {
-    title: "She Builds Classroom Activities",
-    description:
-      "Other classroom activities and assignments completed during the She Builds programme.",
+    description: "A study planner for organising study time, built as my capstone project.",
     tags: [],
     githubUrl: null,
     liveUrl: null,
   },
 ];
 
-export type Certificate = {
-  title: string;
-  issuer: string | null;
-  date: string | null;
-  credentialUrl: string | null;
-  /** Marks an empty slot kept for a certificate that has not been added yet. */
-  placeholder?: boolean;
-};
-
-export const certificates: Certificate[] = [
-  {
-    title: "She Builds Full Stack Development Training and Interview Readiness Programme",
-    issuer: null,
-    date: null,
-    credentialUrl: null,
-  },
-  {
-    title: "Another certificate",
-    issuer: null,
-    date: null,
-    credentialUrl: null,
-    placeholder: true,
-  },
-];
+export const certificationsNote =
+  "Currently building my skills through academic learning, training and practical projects.";
 
 export const navLinks = [
   { href: "#about", label: "About" },

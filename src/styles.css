@@ -80,31 +80,34 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.972 0.014 85);
-  --foreground: oklch(0.25 0.035 310);
-  --card: oklch(0.988 0.009 85);
-  --card-foreground: oklch(0.25 0.035 310);
+  /* Palette: soft cream #F3EAE1, warm sand #D8BDAE, rose mauve #A77C91,
+     muted plum #493747, deep warm plum #29232B. */
+  --background: oklch(0.94 0.014 70);
+  --foreground: oklch(0.265 0.017 315);
+  --card: oklch(0.968 0.01 70);
+  --card-foreground: oklch(0.265 0.017 315);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.47 0.09 305);
-  --primary-foreground: oklch(0.985 0.01 85);
-  --primary-soft: oklch(0.62 0.08 305);
-  --secondary: oklch(0.93 0.026 80);
-  --secondary-foreground: oklch(0.3 0.04 310);
-  --muted: oklch(0.948 0.02 82);
-  --muted-foreground: oklch(0.46 0.03 310);
-  --accent: oklch(0.915 0.035 305);
-  --accent-foreground: oklch(0.34 0.08 305);
-  --destructive: oklch(0.52 0.17 27);
-  --destructive-foreground: oklch(0.985 0.01 85);
-  --border: oklch(0.875 0.026 80);
-  --input: oklch(0.84 0.028 80);
-  --ring: oklch(0.47 0.09 305);
-  --chart-1: oklch(0.47 0.09 305);
-  --chart-2: oklch(0.62 0.08 305);
-  --chart-3: oklch(0.7 0.06 80);
-  --chart-4: oklch(0.8 0.05 80);
-  --chart-5: oklch(0.34 0.08 305);
+  /* Rose mauve, deepened so button and label text stays readable on cream. */
+  --primary: oklch(0.47 0.075 350);
+  --primary-foreground: oklch(0.968 0.01 70);
+  --primary-soft: oklch(0.64 0.06 350);
+  --secondary: oklch(0.81 0.035 50);
+  --secondary-foreground: oklch(0.265 0.017 315);
+  --muted: oklch(0.9 0.02 62);
+  --muted-foreground: oklch(0.38 0.038 335);
+  --accent: oklch(0.86 0.035 350);
+  --accent-foreground: oklch(0.34 0.04 335);
+  --destructive: oklch(0.48 0.17 27);
+  --destructive-foreground: oklch(0.968 0.01 70);
+  --border: oklch(0.83 0.03 55);
+  --input: oklch(0.76 0.032 55);
+  --ring: oklch(0.47 0.075 350);
+  --chart-1: oklch(0.47 0.075 350);
+  --chart-2: oklch(0.64 0.06 350);
+  --chart-3: oklch(0.81 0.035 50);
+  --chart-4: oklch(0.36 0.04 335);
+  --chart-5: oklch(0.265 0.017 315);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);

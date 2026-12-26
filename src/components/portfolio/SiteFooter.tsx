@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
             <p className="font-display text-4xl md:text-5xl">
-              {profile.name}
+              {profile.nameStem}
               <span className="text-primary-soft">.</span>
             </p>
             <p className="mt-3 max-w-md text-sm text-background/70">{profile.roles.join(" · ")}</p>
